@@ -1,5 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy import select
 
 from app.models import User
 from app.schemas import UserForm
@@ -33,4 +34,31 @@ async def add_user_service(db: AsyncSession, data: UserForm) -> ReturnForm:
         "email": new_user.email,
         "reg_date": new_user.reg_date.isoformat() if new_user.reg_date else None
     },
+    )
+
+async def get_users_service(db: AsyncSession) -> ReturnForm:
+    result = await db.execute(select(User))
+    users = result.scalars().all()
+
+    if not users:
+        return ReturnForm(
+            success=False,
+            message='База данных пуста',
+            error_code='empty',
+        )
+
+    data = [
+        {
+            'id': user.id,
+            'name': user.name,
+            'age': user.age,
+            'email': user.email,
+            "reg_date": user.reg_date.isoformat() if user.reg_date else None
+        }
+        for user in users
+    ]
+    return ReturnForm(
+        success=True,
+        message=f'Получено {len(users)} пользователей',
+        data=data,
     )
