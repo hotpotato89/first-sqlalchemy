@@ -5,13 +5,16 @@ from sqlalchemy import text
 
 from app.core.database import  AsyncSessionLocal, engine
 
+from app.models import Base
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.session_factory = AsyncSessionLocal
 
-    #Проверка
+    #Инициализация таблицы
     async with engine.begin() as conn:
-        await conn.execute(text('SELECT 1'))
+        await conn.run_sync(Base.metadata.create_all)
+
+    app.state.session_factory = AsyncSessionLocal
 
     yield
 
