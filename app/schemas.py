@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from typing import Optional, Any
 
@@ -6,3 +6,8 @@ class ReturnForm(BaseModel):
     success: bool
     message: str
     data: Optional[Any] = None
+
+class UserForm(BaseModel):
+    name: str = Field(..., description='Имя пользователя')
+    age: int = Field(..., ge=1, le=130, description='Возраст пользователя')
+    email: str =  Field(..., description='Почта пользователя')
