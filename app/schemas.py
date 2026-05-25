@@ -6,6 +6,7 @@ class ReturnForm(BaseModel):
     success: bool
     message: str
     data: Optional[Any] = None
+    error_code: Optional[str]
 
 class UserForm(BaseModel):
     name: str = Field(..., description='Имя пользователя')
