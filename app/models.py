@@ -1,4 +1,5 @@
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import TIMESTAMP
 
 from datetime import datetime, timezone
 
@@ -13,6 +14,4 @@ class User(Base):
     name: Mapped[str] = mapped_column(nullable=False)
     age: Mapped[int] = mapped_column(nullable=False)
     email: Mapped[str] = mapped_column(unique=True, nullable=False)
-    reg_date: Mapped[datetime] = mapped_column(
-        default=lambda: datetime.now(timezone.utc)
-    )
+    reg_date: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), default=datetime.utcnow())
