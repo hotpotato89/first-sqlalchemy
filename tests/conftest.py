@@ -19,7 +19,7 @@ def url() -> str:
 @pytest.fixture()
 def fake_user():
     return {
-        'name': fake.first_name,
+        'name': fake.first_name(),
         'age': fake.random_int(1, 120),
-        'email': fake.email,
+        'email': fake.email(),
     }
