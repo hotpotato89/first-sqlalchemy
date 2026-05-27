@@ -43,3 +43,10 @@ async def test_get_user_by_id(session, url, fake_user):
         assert resp.status == 200
         data = await resp.json()
         assert 'получен' in data['message']
+
+@pytest.mark.asyncio
+async def test_get_user_by_id_empty_error(session, url):
+    async with session.get(f'{url}/users/999999222') as resp:
+        assert resp.status == 404
+        data = await resp.json()
+        assert data['detail'] == 'Нет пользователя по такому айди'
