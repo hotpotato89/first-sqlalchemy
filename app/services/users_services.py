@@ -69,7 +69,7 @@ async def get_user_by_id_service(db: AsyncSession, id: int) -> ReturnForm:
     if not user:
         return ReturnForm(
             success=False,
-            message='База данных пуста',
+            message='Нет пользователя по такому айди',
             error_code='empty'
         )
     
