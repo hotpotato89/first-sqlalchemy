@@ -7,7 +7,7 @@ from typing import AsyncGenerator
 
 fake = Faker()
 
-@pytest.fixture(scope='session')
+@pytest.fixture()
 async def session() -> AsyncGenerator[aiohttp.ClientSession]:
     async with aiohttp.ClientSession() as session:
         yield session
