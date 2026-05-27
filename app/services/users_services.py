@@ -34,6 +34,7 @@ async def add_user_service(db: AsyncSession, data: UserForm) -> ReturnForm:
         "email": new_user.email,
         "reg_date": new_user.reg_date.isoformat() if new_user.reg_date else None
     },
+    id=new_user.id
     )
 
 async def get_users_service(db: AsyncSession) -> ReturnForm:
@@ -85,5 +86,4 @@ async def get_user_by_id_service(db: AsyncSession, id: int) -> ReturnForm:
         success=True,
         message=f'Пользователь по айди {id} получен',
         data=user,
-        id=user['id']
     )
