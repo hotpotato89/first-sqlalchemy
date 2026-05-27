@@ -31,3 +31,15 @@ async def test_add_user_conflict_error(session, url, fake_user):
 async def test_add_user_validate_error(session, url):
     async with session.post(f'{url}/users') as resp:
         assert resp.status == 422
+
+@pytest.mark.asyncio
+async def test_get_user_by_id(session, url, fake_user):
+    fake = fake_user
+    async with session.post(f'{url}/users', json=fake) as resp:
+        assert resp.status == 200
+        data = await resp.json()
+        user_id = data['id']
+    async with session.get(f'{url}/users/{user_id}') as resp:
+        assert resp.status == 200
+        data = await resp.json()
+        assert 'получен' in data['message']
