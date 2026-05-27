@@ -84,5 +84,6 @@ async def get_user_by_id_service(db: AsyncSession, id: int) -> ReturnForm:
     return ReturnForm(
         success=True,
         message=f'Пользователь по айди {id} получен',
-        data=user
+        data=user,
+        id=user['id']
     )
