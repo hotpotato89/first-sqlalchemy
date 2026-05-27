@@ -5,6 +5,7 @@ from typing import Optional, Any
 class ReturnForm(BaseModel):
     success: bool
     message: str
+    id: Optional[int] = None
     data: Optional[Any] = None
     error_code: Optional[str] = None
 
