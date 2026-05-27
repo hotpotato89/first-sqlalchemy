@@ -62,3 +62,27 @@ async def get_users_service(db: AsyncSession) -> ReturnForm:
         message=f'Получено {len(users)} пользователей',
         data=data,
     )
+
+async def get_user_by_id_service(db: AsyncSession, id: int) -> ReturnForm:
+    result = await db.execute(select(User).where(User.id == id))
+    user = result.scalar_one_or_none()
+    if not user:
+        return ReturnForm(
+            success=False,
+            message='База данных пуста',
+            error_code='empty'
+        )
+    
+    user = {
+            'id': user.id,
+            'name': user.name,
+            'age': user.age,
+            'email': user.email,
+            "reg_date": user.reg_date.isoformat() if user.reg_date else None
+        }
+
+    return ReturnForm(
+        success=True,
+        message=f'Пользователь по айди {id} получен',
+        data=user
+    )
