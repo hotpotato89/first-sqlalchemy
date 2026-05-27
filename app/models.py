@@ -1,7 +1,7 @@
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import TIMESTAMP, BigInteger
 
-from datetime import datetime, timezone
+from datetime import datetime
 
 class Base(DeclarativeBase):
     pass
