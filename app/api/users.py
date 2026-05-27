@@ -15,6 +15,7 @@ async def add_user(user_data: UserForm, db: Annotated[AsyncSession, Depends(get_
     if not result.success:
         if result.error_code == 'conflict':
             raise HTTPException(status_code=409, detail=result.message)
+        raise HTTPException(status_code=500, detail=result.message)
     return result
 
 @router.get('/users')
